@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Look what your magic did.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+
+/* ═══════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rose:       #c9808f;
+  --rose-light: #e8b4bc;
+  --rose-pale:  #fdf0f2;
+  --rose-deep:  #8b4a56;
+  --ink:        #1a1218;
+  --ink-soft:   #3d2830;
+  --parchment:  #faf7f4;
+  --cream:      #f5ede8;
+  --gold:       #c8a97e;
+  --muted:      rgba(61,40,48,0.45);
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --display:    'Bebas Neue', sans-serif;
+  --sans:       'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+section { scroll-margin-top: 60px; }
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--serif);
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   OPENING SCREEN
+═══════════════════════════════════════════ */
+#opening {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+#opening.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.opening-rose {
+  font-size: 52px; margin-bottom: 32px;
+  animation: floatrose 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(201,128,143,0.6));
+}
+@keyframes floatrose { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.opening-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 300; font-style: italic;
+  color: var(--rose-light);
+  letter-spacing: 2px; text-align: center;
+  line-height: 1.3;
+  padding: 0 24px;
+}
+.opening-sub {
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: 4px;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{opacity:0.25} 50%{opacity:0.7} }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0;
+  padding: 18px 0;
+  background: linear-gradient(to bottom, rgba(250,247,244,0.97) 0%, transparent 100%);
+  backdrop-filter: blur(8px);
+}
+nav a {
+  font-family: var(--display);
+  font-size: 15px; letter-spacing: 3px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 24px;
+  border-right: 1px solid rgba(201,128,143,0.2);
+  transition: color 0.3s;
+}
+nav a:last-child { border-right: none; }
+nav a:hover { color: var(--rose); }
+
+/* ═══════════════════════════════════════════
+   HERO HEADER
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(232,180,188,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 28px;
+  opacity: 0; animation: fadein 1s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 6vw, 68px);
+  font-weight: 300; font-style: italic;
+  color: var(--ink); line-height: 1.25;
+  max-width: 780px;
+  opacity: 0; animation: fadein 1s 0.6s forwards;
+}
+.hero-title em { color: var(--rose-deep); font-style: italic; }
+
+.hero-divider {
+  width: 1px; height: 80px;
+  background: linear-gradient(to bottom, var(--rose-light), transparent);
+  margin: 40px auto 0;
+  opacity: 0; animation: fadein 1s 1s forwards;
+}
+
+@keyframes fadein { to { opacity: 1; transform: none; } from { opacity: 0; transform: translateY(16px); } }
+
+/* ═══════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════ */
+.section {
+  max-width: 800px; margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section-label {
+  font-family: var(--sans);
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 10px;
+  display: block;
+}
+.section-title {
+  font-family: var(--display);
+  font-size: 42px; letter-spacing: 3px;
+  color: var(--ink-soft);
+  margin-bottom: 40px;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block; width: 40px; height: 2px;
+  background: var(--rose); margin-top: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   LETTERS
+═══════════════════════════════════════════ */
+.letters-intro {
+  font-family: var(--serif);
+  font-size: 22px; font-style: italic; font-weight: 300;
+  color: var(--ink-soft); line-height: 1.7;
+  max-width: 640px; margin: 0 auto 60px;
+  text-align: center;
+}
+
+.letter {
+  position: relative;
+  background: white;
+  border-radius: 2px;
+  padding: 44px 48px;
+  margin: 32px 0;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.04),
+    0 8px 32px rgba(139,74,86,0.06),
+    0 0 0 1px rgba(201,128,143,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+.letter:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.06),
+    0 20px 50px rgba(139,74,86,0.1),
+    0 0 0 1px rgba(201,128,143,0.2);
+}
+.letter::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(to bottom, var(--rose-light), var(--rose));
+}
+.letter::after {
+  content: '"';
+  position: absolute; top: 20px; right: 30px;
+  font-family: var(--serif); font-size: 120px;
+  color: rgba(201,128,143,0.06); line-height: 1;
+  pointer-events: none;
+}
+
+.letter-date {
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 18px;
+}
+.letter-body {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 300;
+  line-height: 1.9; color: var(--ink-soft);
+}
+.letter-body p { margin-bottom: 16px; }
+.letter-body p:last-child { margin-bottom: 0; }
+
+/* ═══════════════════════════════════════════
+   MUSIC
+═══════════════════════════════════════════ */
+#music {
+  background: var(--ink);
+  padding: 80px 0;
+}
+#music .section { color: white; }
+#music .section-label { color: var(--rose-light); }
+#music .section-title { color: var(--rose-light); }
+#music .section-title::after { background: var(--rose); }
+
+.music-intro {
+  font-family: var(--serif); font-style: italic;
+  font-size: 20px; font-weight: 300;
+  color: rgba(255,255,255,0.45); margin-bottom: 40px;
+}
+
+.spotify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.spotify-grid iframe {
+  width: 100%;
+  border-radius: 12px; border: none;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════
+   BOOKS
+═══════════════════════════════════════════ */
+#books { background: var(--cream); }
+
+.author-block { margin-bottom: 8px; }
+
+.author-btn {
+  width: 100%; text-align: left;
+  background: white; border: none;
+  border-radius: 10px;
+  padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 0 0 1px rgba(201,128,143,0.1);
+  transition: all 0.25s;
+  margin-bottom: 4px;
+}
+.author-btn:hover { box-shadow: 0 4px 16px rgba(139,74,86,0.12), 0 0 0 1px rgba(201,128,143,0.25); }
+.author-btn.open { border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px var(--rose); }
+
+.author-name {
+  font-family: var(--display);
+  font-size: 22px; letter-spacing: 2px;
+  color: var(--ink-soft);
+}
+.author-chevron {
+  color: var(--rose); font-size: 18px;
+  transition: transform 0.3s;
+}
+.author-btn.open .author-chevron { transform: rotate(180deg); }
+
+.author-panel {
+  display: none; overflow: hidden;
+  background: white;
+  border: 1px solid rgba(201,128,143,0.2);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 12px 16px 16px;
+  margin-bottom: 4px;
+}
+.author-panel.open { display: block; }
+
+.work-btn {
+  width: 100%; text-align: left;
+  background: var(--rose-pale); border: 1px solid rgba(201,128,143,0.2);
+  border-radius: 8px;
+  padding: 12px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; margin-bottom: 6px;
+  transition: background 0.2s;
+  font-family: var(--serif); font-size: 17px;
+  color: var(--ink-soft);
+}
+.work-btn:hover { background: rgba(201,128,143,0.12); }
+.work-btn.open { background: rgba(201,128,143,0.12); }
+
+.work-panel {
+  display: none; overflow: hidden; margin-bottom: 10px;
+}
+.work-panel.open { display: block; }
+.work-panel iframe {
+  width: 100%; height: 480px;
+  border: 1px solid rgba(201,128,143,0.2);
+  border-radius: 8px; margin-top: 6px;
+}
+
+/* ═══════════════════════════════════════════
+   DEDICATION
+═══════════════════════════════════════════ */
+#dedication {
+  background: var(--ink);
+  position: relative; overflow: hidden;
+  padding: 120px 24px 140px;
+  text-align: center;
+}
+
+.ded-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(201,128,143,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 0%, rgba(139,74,86,0.1) 0%, transparent 50%);
+}
+
+.ded-rose {
+  font-size: 36px; margin-bottom: 40px;
+  display: block;
+  animation: floatrose 5s ease-in-out infinite;
+}
+
+.ded-body {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 300; line-height: 2;
+  color: rgba(255,255,255,0.7);
+  max-width: 620px; margin: 0 auto 40px;
+}
+.ded-body em {
+  color: var(--rose-light); font-style: italic;
+}
+.ded-body strong {
+  color: white; font-weight: 400;
+}
+
+.ded-sig {
+  font-family: var(--serif);
+  font-size: 40px; font-style: italic;
+  color: var(--rose-light);
+  letter-spacing: 2px;
+  display: block; margin-top: 32px;
+}
+
+.ded-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--rose), transparent);
+  margin: 32px auto;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: #100c0e;
+  text-align: center;
+  padding: 24px;
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.15);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .letter { padding: 28px 24px; }
+  .letter::after { display: none; }
+  nav a { font-size: 12px; padding: 6px 14px; letter-spacing: 2px; }
+  .spotify-grid { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ═══ OPENING SCREEN ═══ -->
+<div id="opening" onclick="enterSite()">
+  <div class="opening-rose">🌹</div>
+  <div class="opening-title">Look what your magic did.</div>
+  <div class="opening-sub">Tap anywhere to enter</div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#letters">Letters</a>
+  <a href="#music">Music</a>
+  <a href="#books">Books</a>
+  <a href="#dedication">For You</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">Made with love</div>
+  <h1 class="hero-title">
+    If you ever had any doubts,<br>
+    <em>I hope this brings you clarity.</em>
+  </h1>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- ═══ LETTERS ═══ -->
+<section id="letters" style="scroll-margin-top:60px;">
+  <div class="section">
+    <span class="section-label">From the heart</span>
+    <h2 class="section-title">Letters</h2>
+
+    <p class="letters-intro reveal">
+      Fragments of love, preserved in time.
+    </p>
+
+    <div class="letter reveal">
+      <div class="letter-date">26 January 2025</div>
+      <div class="letter-body">
+        <p>All I ever wanted was someone to spend an extra 30 minutes with me,<br>
+        and now I have someone to spend a lifetime with me.</p>
+      </div>
+    </div>
+
+    <div class="letter reveal">
+      <div class="letter-date">3 May 2025</div>
+      <div class="letter-body">
+        <p>Hey, I hope you are well. I have a couple of things to share — all respectfully coming from my heart.</p>
+        <p>I initially thought I would never hear from you. Thank you. Playing your song suggestion over and over has me thinking many thoughts. It's alright, maVilakazi. I understand.</p>
+        <p>Most of the time, I'm struggling with being alive — not in a suicidal way. Impilo inzima, in all aspects, and lately I've been trying to find a reason to keep at it, and nothing is as solid and fulfilling. You were one of those reasons.</p>
+        <p>I honestly miss you every day. You're the most genuine soul I've met. Kind and beautiful. My intentions with you and for you will always be true and honest. I made many mistakes in the past — losing your trust is one I cannot let go of easily.</p>
+        <p>I have, however, faced my errors and worst fears. I'm a better person, and man. You still have my heart.</p>
+      </div>
+    </div>
+
+    <div class="letter reveal">
+      <div class="letter-date">6 November 2024</div>
+      <div class="letter-body">
+        <p>I respect that. It's an honour to have had the wonderful parts of life and love experienced with you.</p>
+        <p>Everlasting. You're magic. Don't forget that, MaVilakazi.</p>
+      </div>
+    </div>
+
+    <div class="letter reveal">
+      <div class="letter-date">∞</div>
+      <div class="letter-body">
+        <p>I love you and loved you too much to ever forget you. You cared about my imperfections because they made you special.</p>
+        <p>I can't stand how you are the woman of my dreams. Please double-palm my heart softly — I promise you no more hurt.</p>
+      </div>
+    </div>
+
+    <div class="letter reveal">
+      <div class="letter-date">∞</div>
+      <div class="letter-body">
+        <p>Hmm… I hope you are well. And I hope you find it in you to forgive my mistakes.</p>
+        <p>I am only still persistent because I believe there's still something worth breathing for — maybe not today, but someday.</p>
+        <p>You make me learn and understand myself so much better than I ever did. True love exists beyond reason.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MUSIC ═══ -->
+<section id="music" style="scroll-margin-top:60px;">
+  <div class="section">
+    <span class="section-label">Curated for you</span>
+    <h2 class="section-title">Music</h2>
+    <p class="music-intro reveal">Enjoy, with love ❤</p>
+
+    <div class="spotify-grid reveal">
+      <iframe src="https://open.spotify.com/embed/album/5okF5qsGs19vN1DJt8qGjB?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/6eZdwrhB97A3EYx9QppGfl?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/0qGQrHicD7qXuz5VMlDuCe?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/4E1XUBMTpLO7GpBzUo65Jp?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/3AlSuZnX4ZCab8eoWnnfbm?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/5FLWW34mtPlu7S691mEQQ9?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/7iUCCiZJQEiqKw4k6e0ved?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/5rvBOTHohJZk2aQHPJi6eU?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/1BZoqf8Zje5nGdwZhOjAtD?utm_source=generator" height="352" loading="lazy"></iframe>
+      <iframe src="https://open.spotify.com/embed/album/493HYe7N5pleudEZRyhE7R?utm_source=generator" height="352" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKS ═══ -->
+<section id="books" style="scroll-margin-top:60px;">
+  <div class="section">
+    <span class="section-label">A shared library</span>
+    <h2 class="section-title">Books</h2>
+
+    <!-- Dostoyevsky -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Fyodor Dostoyevsky</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Idiot</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/cache/epub/2638/pg2638-images.html" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Crime and Punishment</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/2554/2554-h/2554-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Brothers Karamazov</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/28054/28054-h/28054-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Notes from the Underground</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/600/600-h/600-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Gambler</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/2198/2198-h/2198-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>The House of the Dead</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/882/882-h/882-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Poor Folk</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/815/815-h/815-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>White Nights and Other Stories</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/36034/36034-h/36034-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- Kafka -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Franz Kafka</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Metamorphosis</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/5200/5200-h/5200-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Trial</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/7849/7849-h/7849-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>A Hunger Artist</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/52919/52919-h/52919-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- Thomas Mann -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Thomas Mann</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>Death in Venice</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/7294/7294-h/7294-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- Dickens -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Charles Dickens</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>Bleak House</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/1023/1023-h/1023-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Great Expectations</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/1400/1400-h/1400-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>A Tale of Two Cities</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/98/98-h/98-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Oliver Twist</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/730/730-h/730-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- Tolstoy -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Leo Tolstoy</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>War and Peace</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/2600/2600-h/2600-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Anna Karenina</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/1399/1399-h/1399-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Resurrection</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/1938/1938-h/1938-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- Gogol -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Nikolai Gogol</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>Dead Souls</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/1081/1081-h/1081-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Overcoat</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/36238/36238-h/36238-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- Nietzsche -->
+    <div class="author-block reveal">
+      <button class="author-btn" onclick="toggleAuthor(this)">
+        <span class="author-name">Friedrich Nietzsche</span>
+        <span class="author-chevron">▾</span>
+      </button>
+      <div class="author-panel">
+        <button class="work-btn" onclick="toggleWork(this)"><span>Thus Spake Zarathustra</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/1998/1998-h/1998-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>Beyond Good and Evil</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/4363/4363-h/4363-h.htm" loading="lazy"></iframe></div>
+        <button class="work-btn" onclick="toggleWork(this)"><span>The Antichrist</span><span>▾</span></button>
+        <div class="work-panel"><iframe src="https://www.gutenberg.org/files/19322/19322-h/19322-h.htm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ DEDICATION ═══ -->
+<section id="dedication" style="scroll-margin-top:0px;">
+  <div class="ded-bg"></div>
+  <span class="ded-rose">🌹</span>
+
+  <div class="ded-body">
+    I made this for you to show you that I still adore you<br>
+    and I still care about you.<br>
+    <br>
+    I would lie and say it took long.<br>
+    It didn't — I have been focusing on my growth,<br>
+    my work, and <em>being a better person.</em><br>
+    <br>
+    I honestly wish our situation was otherwise,<br>
+    but that is not the case at this current moment,<br>
+    and don't worry — I am not creeping up to hurt you again.<br>
+    <br>
+    I am only showing you that <strong>I appreciate you dearly.</strong><br>
+    You have played an unforgettable role in my life.<br>
+    <br>
+    <em>Uthando lwakho lungikhulisile. Kakhulu.</em><br>
+    <br>
+    And if we never meet again —<br>
+    I am grateful. <strong>My heart is full.</strong><br>
+    <br>
+    Of course though, it is clear what my wish is<br>
+    for the future, for you and I.<br>
+    But I will continue to respect you<br>
+    because you did the same and more<br>
+    without me asking.<br>
+    <br>
+    I hope you feel honoured by this kind gesture.
+  </div>
+
+  <div class="ded-line"></div>
+  <span class="ded-sig">Z.</span>
+</section>
+
+<footer>Made with love · For you, always.</footer>
+
+<script>
+// ═══ OPENING ═══
+function enterSite() {
+  document.getElementById('opening').classList.add('gone');
+}
+
+// ═══ SCROLL REVEAL ═══
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ═══ AUTHOR ACCORDION ═══
+function toggleAuthor(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.author-panel.open').forEach(p => {
+    p.classList.remove('open');
+    p.previousElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    panel.classList.add('open');
+    btn.classList.add('open');
+    setTimeout(() => btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+// ═══ WORK ACCORDION ═══
+function toggleWork(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  btn.closest('.author-panel').querySelectorAll('.work-panel.open').forEach(p => {
+    p.classList.remove('open');
+    p.previousElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    panel.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+</script>
+
+</body>
+</html>
